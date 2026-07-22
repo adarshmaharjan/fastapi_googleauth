@@ -9,14 +9,16 @@ from utils.db_helper import connect_to_db, get_settings
 load_dotenv()
 
 db_connection = None
+settings = get_settings()
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     global db_connection
-    settings = get_settings()
+    await google_auth.init_oauth()
     db_connection = connect_to_db(settings)
     print(f"✓ Database connected to {settings.MYSQL_DATABASE}")
+    print("✓ OAuth initialized")
     yield
     if db_connection:
         db_connection.close()
@@ -26,7 +28,13 @@ async def lifespan(app: FastAPI):
 app = FastAPI(lifespan=lifespan)
 
 app.add_middleware(
-    SessionMiddleware, secret_key="26d60339a048e41b61a0f557e7212f554e943892e7c2e749bcbcfa1c427e67d7"
+    SessionMiddleware,
+    secret_key=settings.SECRET_KEY,
+    session_cookie="session",
+    max_age=3600,
+    same_site="lax",
+    https_only=False,
+    path="/",
 )
 
 app.include_router(auth.router)
