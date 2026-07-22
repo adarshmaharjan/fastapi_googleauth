@@ -54,7 +54,7 @@ def create_access_token(
     data: dict[str, Any],
     settings: Annotated[Settings, Depends(get_settings)],
     expires_delta: timedelta | None = None,
-    auth_method: Literal["password"] = "password",
+    auth_method: Literal["password", "google"] = "password",
 ):
     to_encode = data.copy()
     if expires_delta:
