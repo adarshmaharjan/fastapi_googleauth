@@ -12,4 +12,10 @@ dependencies = [
     "pydantic-settings>=2.14.2",
     "pyjwt>=2.13.0",
     "python-dotenv>=1.2.2",
+    "types-passlib>=1.7.7.20260211",
+]
+
+[dependency-groups]
+dev = [
+    "types-passlib>=1.7.7.20260211",
 ]
