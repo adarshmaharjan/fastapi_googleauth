@@ -7,6 +7,7 @@ class Settings(BaseSettings):
     ALGORITHM: str = Field(default="")
     ACCESS_TOKEN_EXPIRE_MINUTES: int = Field(default=30)
     MYSQL_HOST: str = Field(default="")
+    MYSQL_PORT: int = Field(default=3306)
     MYSQL_USER: str = Field(default="")
     MYSQL_PASSWORD: str = Field(default="")
     MYSQL_DATABASE: str = Field(default="")
